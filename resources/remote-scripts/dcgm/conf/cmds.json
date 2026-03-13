@@ -1,0 +1,45 @@
+{
+  "nv_bwt": {
+    "cmd_type": "file",
+    "PATH": "nv_bwt",
+    "args": "",
+    "TIMEOUT": "1m",
+    "desc": ""
+  },
+  "cpu_pi": {
+    "cmd_type": "file",
+    "PATH": "cpu_pi",
+    "args": "",
+    "TIMEOUT": "5m",
+    "desc": ""
+  },
+  "lspci-Dmnvs": {
+    "cmd_type": "os",
+    "PATH": "lspci",
+    "args": "-Dnmnvs %s",
+    "TIMEOUT": 3,
+    "desc": ""
+  },
+  "bash": {
+    "cmd_type": "absolute",
+    "PATH": "/bin/bash",
+    "args": "",
+    "TIMEOUT": 3,
+    "desc": ""
+  },
+  "nvme-list": {
+    "cmd_type": "os",
+    "PATH": "nvme",
+    "args": "list",
+    "TIMEOUT": 3,
+    "desc": ""
+  },
+  "dcgm_mem": {
+    "cmd_type": "os",
+    "PATH": "dcgmi",
+    "args": "diag -r memtest -j -p memtest.test0=true\\;memtest.test1=true\\;memtest.test2=true\\;memtest.test3=true\\;memtest.test4=true\\;memtest.test5=true\\;memtest.test6=true\\;memtest.test7=true\\;memtest.test8=true\\;memtest.test9=true\\;memtest.test10=true\\;memtest.test_duration=%s",
+    "TIMEOUT": 0,
+    "desc": ""
+  }
+}
+

@@ -1,0 +1,52 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: aidoc-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-aidoc}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-proot", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build:
+      context: ../..
+      dockerfile: scripts/docker/Dockerfile
+    container_name: aidoc-api
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      AIDOC_HTTP_HOST: 0.0.0.0
+      AIDOC_HTTP_PORT: 3000
+      AIDOC_LOG_LEVEL: info
+      AIDOC_DATABASE_DSN: ${AIDOC_DATABASE_DSN:-root:root@tcp(mysql:3306)/aidoc?parseTime=true&multiStatements=true}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../../configs:/app/configs:ro
+    restart: unless-stopped
+
+  smoke:
+    image: golang:1.25
+    depends_on:
+      api:
+        condition: service_started
+    working_dir: /workspace
+    volumes:
+      - ../../:/workspace:ro
+    environment:
+      API_BASE_URL: http://api:3000
+      SMOKE_USERNAME: ${SMOKE_USERNAME:-admin}
+      SMOKE_PASSWORD: ${SMOKE_PASSWORD:-admin123}
+    command: ["bash","-lc","go run ./scripts/smoke"]
+
+volumes:
+  mysql_data:

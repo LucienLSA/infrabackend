@@ -1,0 +1,33 @@
+notifications:
+  email:
+    enabled: true
+    smtp_host: "smtp.example.com"
+    smtp_port: 587
+    username: "username@example.com"
+    password: ""
+    from: "no-reply@example.com"
+    to:
+      - "ops@example.com"
+      - "username@example.com"
+  webhook:
+    enabled: true
+    url: "https://hooks.example.com/aidoc/alerts"
+    secret: "change-me"
+  sms:
+    enabled: false
+    provider: "aliyun"
+    access_key: "change-me"
+    secret_key: "change-me"
+    sign_name: "AIDOC"
+    template_id: "SMS_0000001"
+    phones:
+      - "13800000000"
+
+scheduler:
+  enabled: true
+  batch_size: 100
+  server_type: "gpu"
+  check_config_id: 1
+  max_concurrency: 4
+  interval_seconds: 60
+  notify_min_errors: 2

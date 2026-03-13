@@ -1,0 +1,7 @@
+app:
+  # 服务显示名称
+  name: "AIDOC Backend API"
+  # 版本字符串，供日志/状态接口展示
+  version: "0.1.0"
+  # 运行环境：dev/stage/prod，决定加载的环境覆盖
+  env: "dev"

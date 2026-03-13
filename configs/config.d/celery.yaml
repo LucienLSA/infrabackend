@@ -1,0 +1,7 @@
+# Celery configuration
+celery:
+  broker_url: "redis://localhost:6379/0"
+  backend_url: "redis://localhost:6379/0"
+  workers: 2
+  task_timeout: 300
+  result_backend_enabled: true

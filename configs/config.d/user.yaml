@@ -1,0 +1,3 @@
+user:
+  # 未提供用户时的默认“创建人”
+  defaultName: "system"

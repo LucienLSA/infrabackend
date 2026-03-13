@@ -1,0 +1,17 @@
+ssh:
+  # 默认私钥路径 PEM 格式 留空则不使用密钥
+  # 路径解析规则
+  # 1 使用相对路径时以进程工作目录解析 建议改用绝对路径
+  # 2 不自动展开波浪线 请写完整路径
+  # 3 Windows 可用反斜杠 也可用斜杠 两种都可
+  # 示例 Windows 绝对路径 C:\\Users\\29542\\.ssh\\id_rsa
+  # 示例 Windows 斜杠路径 C:/Users/29542/.ssh/id_rsa
+  # 示例 Linux 绝对路径 /home/user/.ssh/id_rsa
+  private_key: ""
+  # 私钥口令 如私钥设置了口令则填写 未设置留空
+  passphrase: ""
+  username: "root"
+  password: "Zxcasd!@#"
+  # SSH 操作超时
+  timeout: 10s
+  notify_min_errors: 2

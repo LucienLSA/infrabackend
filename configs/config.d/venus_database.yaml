@@ -1,0 +1,7 @@
+# 额外的拓扑数据源（venus_master），可通过 AIDOC_VENUSDATABASE_DSN 覆盖。
+venusDatabase:
+  dsn: "root:pwd_123@tcp(10.8.0.56:3307)/venus_master?charset=utf8mb4&parseTime=True&loc=Local"
+  maxIdleConns: 5
+  maxOpenConns: 20
+  connMaxLifetime: 30m
+  connMaxIdleTime: 10m

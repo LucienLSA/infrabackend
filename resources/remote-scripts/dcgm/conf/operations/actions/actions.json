@@ -1,0 +1,387 @@
+{
+  "NV_GPU_D2D_Perf": {
+    "des": "NVIDIA GPU device to device bandwidthtest",
+    "type": "built-in",
+    "class": "nv_bwt_perf",
+    "function": "nv_gpu_d2d_perf",
+    "timeout": "10m"
+  },
+  "NV_GPU_D2H_Perf": {
+    "des": "NVIDIA GPU device to host bandwidthtest",
+    "type": "built-in",
+    "class": "nv_bwt_perf",
+    "function": "nv_gpu_d2h_perf",
+    "timeout": "10m"
+  },
+  "NV_GPU_H2D_Perf": {
+    "des": "NVIDIA GPU host to device bandwidthtest",
+    "type": "built-in",
+    "class": "nv_bwt_perf",
+    "function": "nv_gpu_h2d_perf",
+    "timeout": "10m"
+  },
+  "SN_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "fru_check",
+    "function": "sn_check",
+    "timeout": "10m"
+  },
+  "BMC_IP_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "bmc_check",
+    "function": "bmc_ip_check",
+    "timeout": "10m"
+  },
+  "CPU_CONF_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "cpu_check",
+    "function": "conf_check",
+    "timeout": "10m"
+  },
+  "MEM_CONF_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "mem_check",
+    "function": "conf_check",
+    "timeout": "10m"
+  },
+  "DISK_CONF_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "disk_check",
+    "function": "conf_check",
+    "timeout": "10m"
+  },
+  "GPU_CONF_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_check",
+    "function": "health_check",
+    "timeout": "10m"
+  },
+  "NIC_CONF_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "nic_check",
+    "function": "conf_check",
+    "timeout": "10m"
+  },
+  "NIC_G_CON_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "nic_check",
+    "function": "gnic_con_check",
+    "timeout": "10m"
+  },
+  "OS_BOND_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "bond_check",
+    "function": "bond_check",
+    "timeout": "10m"
+  },
+  "BIOS_FW_VER_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "bios_check",
+    "function": "version_check",
+    "timeout": "10m"
+  },
+  "BIOS_FW_CONF_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "bios_check",
+    "function": "conf_check",
+    "timeout": "10m"
+  },
+  "BMC_FW_VER_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "bmc_check",
+    "function": "version_check",
+    "timeout": "10m"
+  },
+  "FAN_SPEED_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "bmc_check",
+    "function": "fan_check",
+    "timeout": "10m"
+  },
+  "DISK_FW_VER_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "disk_check",
+    "function": "version_check",
+    "timeout": "10m"
+  },
+  "NIC_FW_VER_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "nic_check",
+    "function": "version_check",
+    "timeout": "10m"
+  },
+  "NV_GPU_FW_VER_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_check",
+    "function": "version_check",
+    "timeout": "10m"
+  },
+  "CPU_Health_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "cpu_check",
+    "function": "health_check",
+    "timeout": "10m"
+  },
+  "MEM_Health_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "mem_check",
+    "function": "health_check",
+    "timeout": "10m"
+  },
+  "MEM_UE_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "mem_check",
+    "function": "health_check",
+    "timeout": "10m"
+  },
+  "DISK_Health_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "disk_check",
+    "function": "health_check",
+    "timeout": "10m"
+  },
+  "NIC_Health_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "nic_check",
+    "function": "health_check",
+    "timeout": "10m"
+  },
+  "AOC_Health_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "aoc_check",
+    "function": "health_check",
+    "timeout": "10m"
+  },
+  "NV_GPU_Health_Check": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_check",
+    "function": "health_check",
+    "timeout": "10m"
+  },
+  "CPU_Pi_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "cpu_perf",
+    "function": "cpu_pi_perf",
+    "timeout": "10m"
+  },
+  "MEM_MLC_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "mem_perf",
+    "function": "mlc_perf",
+    "timeout": "10m"
+  },
+  "DISK_FIO_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "disk_perf",
+    "function": "fio_perf",
+    "timeout": "140m"
+  },
+  "NV_GPU_MEM_COPY_perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_perf",
+    "function": "mem_perf",
+    "timeout": "10m"
+  },
+  "NV_GPU_P2P_perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_perf",
+    "function": "p2p_perf",
+    "timeout": "10m"
+  },
+  "NV_NCCL_ALL_REDUCE_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "nv_nccl_test",
+    "function": "all_reduce_perf",
+    "timeout": "10m"
+  },
+  "NV_NCCL_ALL_REDUCE_NONVS_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "nv_nccl_test",
+    "function": "all_reduce_nonvs_perf",
+    "timeout": "10m"
+  },
+  "NV_NCCL_ALL_GATHER_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "nv_nccl_test",
+    "function": "all_gather_perf",
+    "timeout": "10m"
+  },
+  "NV_NCCL_ALL2ALL_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "nv_nccl_test",
+    "function": "all_to_all_perf",
+    "timeout": "10m"
+  },
+  "NV_GPU_FP8_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_perf",
+    "function": "gpu_fp8_perf",
+    "timeout": "10m"
+  },
+  "NV_GPU_INT8_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_perf",
+    "function": "gpu_int8_perf",
+    "timeout": "10m"
+  },
+  "NV_GPU_FP16_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_perf",
+    "function": "gpu_fp16_perf",
+    "timeout": "10m"
+  },
+  "NV_GPU_BF16_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_perf",
+    "function": "gpu_bf16_perf",
+    "timeout": "10m"
+  },
+  "NV_GPU_TF32_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_perf",
+    "function": "gpu_tf32_perf",
+    "timeout": "10m"
+  },
+  "NV_GPU_FP32_Perf": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_perf",
+    "function": "gpu_fp32_perf",
+    "timeout": "10m"
+  },
+  "CPU_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "cpu_stress",
+    "function": "mprime_stress",
+    "timeout": "5h"
+  },
+  "MEM_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "mem_stress",
+    "function": "mem_stress",
+    "timeout": "9h"
+  },
+  "DISK_FIO_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "disk_stress",
+    "function": "fio_stress",
+    "timeout": "4h"
+  },
+  "NV_GPU_DCGM_R4_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_stress",
+    "function": "dcgm_r4",
+    "timeout": "150m"
+  },
+  "NV_GPU_DCGM_MEM_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_stress",
+    "function": "dcgm_mem",
+    "timeout": "80m"
+  },
+  "NV_GPU_MEMG80_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_stress",
+    "function": "memg80",
+    "timeout": "10m"
+  },
+  "NV_GPU_BURN_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_stress",
+    "function": "gpu_burn",
+    "timeout": "13h"
+  },
+  "NV_GPU_fieldiag_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "gpu_stress",
+    "function": "fieldiag",
+    "timeout": "5h"
+  },
+  "NV_NCCL_ALL_REDUCE_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "nv_nccl_test",
+    "function": "all_reduce_stress",
+    "timeout": "1h"
+  },
+  "NV_NCCL_ALL_GATHER_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "nv_nccl_test",
+    "function": "all_gather_stress",
+    "timeout": "1h"
+  },
+  "NV_NCCL_ALL2ALL_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "nv_nccl_test",
+    "function": "all_to_all_stress",
+    "timeout": "1h"
+  },
+  "OS_Reboot_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "reboot_stress",
+    "function": "os_reboot",
+    "timeout": "6h"
+  },
+  "PowerCycle_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "reboot_stress",
+    "function": "power_cycle",
+    "timeout": "4h"
+  },
+  "MIX_Stress": {
+    "des": "",
+    "type": "built-in",
+    "class": "mix_stress",
+    "function": "mix_stress",
+    "timeout": "26h"
+  }
+}

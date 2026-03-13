@@ -1,0 +1,372 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tasks Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="section">
+    <fieldset>
+      <legend>配置与登录</legend>
+      <div class="row"><label>Base URL</label><input id="baseUrl" type="text" value="http://localhost:3000"></div>
+      <div class="row"><label>用户名</label><input id="username" type="text" value="admin"></div>
+      <div class="row"><label>密码</label><input id="password" type="password" value="admin123"></div>
+      <div class="row"><button id="btnLogin" class="inline">登录</button><button id="btnRefresh" class="inline">刷新Token</button><button id="btnMe" class="inline">当前用户</button><button id="btnUserInfo" class="inline">用户详情</button><button id="btnLogout" class="inline">登出</button></div>
+      <div class="row"><label>Token</label><input id="token" type="text" class="wide" readonly></div>
+      <pre id="authInfo" class="jbox"></pre>
+    </fieldset>
+  </div>
+
+  <div class="section">
+    <fieldset>
+      <legend>实时任务看板</legend>
+      <div class="row"><button id="btnAlerts" class="inline">连接 /api/v1/ws/alerts</button></div>
+      <div id="wsInfo" class="status"></div>
+      <div class="row"><label>筛选 type</label><input id="wsType" type="text"><label>status</label><input id="wsStatus" type="text"><button id="btnWsFilter" class="inline">应用筛选</button></div>
+      <div class="ws-board"><div id="wsList"></div></div>
+    </fieldset>
+  </div>
+
+  <div class="section">
+    <fieldset>
+      <legend>任务详情与控制</legend>
+      <div class="row"><label>task_id</label><input id="ctlTaskId" type="text" placeholder="输入任务ID"></div>
+      <div class="row"><button id="btnCtlGet" class="inline">GET /api/v1/tasks/:task_id</button><button id="btnCtlCancel" class="inline">DELETE /api/v1/tasks/:task_id</button><button id="btnCtlHardDel" class="inline">DELETE /api/v1/tasks/:task_id/hard_delete</button></div>
+      <div class="row"><button id="btnCtlTargets" class="inline">GET /api/v1/tasks/:task_id/targets</button><label class="inline">server_ip</label><input id="ctlTargetIP" type="text" placeholder="10.0.0.1"><button id="btnCtlTargetGet" class="inline">GET /api/v1/tasks/:task_id/targets/:server_ip</button><button id="btnCtlTargetDel" class="inline">DELETE /api/v1/tasks/:task_id/targets/:server_ip</button></div>
+      <div class="row"><button id="btnCtlLogsTask" class="inline">GET /api/v1/tasks/:task_id/logs</button><label class="inline">server_ip</label><input id="ctlLogsIP" type="text" placeholder="10.0.0.1"><button id="btnCtlLogsIP" class="inline">GET /api/v1/tasks/:task_id/logs/:server_ip</button></div>
+      <div class="row"><label>retry targets</label><input id="ctlRetryTargets" type="text" placeholder="ip1,ip2"><button id="btnCtlRetry" class="inline">POST /api/v1/tasks/:task_id/retry</button></div>
+      <pre id="ctlResult" class="jbox"></pre>
+    </fieldset>
+  </div>
+
+  
+
+  <fieldset>
+    <legend>DSL构建器</legend>
+    <div class="row"><label>name</label><input id="bName" type="text" value="Demo Task"></div>
+    <div class="row"><label>type</label><input id="bType" type="text" value="generic_exec"></div>
+    <div class="row"><label>started_by</label><input id="bStartedBy" type="text"></div>
+    <div class="row"><label>targets</label><input id="bTargets" type="text" placeholder="ip1,ip2"></div>
+    <div class="row"><label>parallel</label><input id="bParallel" type="checkbox" checked></div>
+    <div class="row"><label>timeout</label><input id="bTimeout" type="text" value="600"></div>
+    <div class="row"><label>retry</label><input id="bRetry" type="text" value="1"></div>
+    <div class="row"><label>retry_interval</label><input id="bRetryInterval" type="text" value="3"></div>
+    <div class="row"><label>env key</label><input id="bEnvKey" type="text"><label>value</label><input id="bEnvVal" type="text"><button id="btnAddEnv">添加Env</button></div>
+    <div class="row"><strong>步骤</strong></div>
+    <div class="row"><label>name</label><input id="sName" type="text"></div>
+    <div class="row"><label>cd</label><input id="sCD" type="text"></div>
+    <div class="row"><label>upload_path</label><input id="sUploadPath" type="text"><label>upload_data</label><input id="sUploadData" type="text"></div>
+    <div class="row"><label>run</label><input id="sRun" type="text"></div>
+    <div class="row"><label>sudo</label><input id="sSudo" type="checkbox"></div>
+    <div class="row"><label>timeout</label><input id="sTimeout" type="text" value="0"></div>
+    <div class="row"><label>depends_on</label><input id="sDepends" type="text" placeholder="stepA,stepB"></div>
+    <div class="row"><label>on_error</label><input id="sOnError" type="text" placeholder="continue或留空"></div>
+    <div class="row"><label>env key</label><input id="sEnvKey" type="text"><label>value</label><input id="sEnvVal" type="text"><button id="btnAddStepEnv">添加步骤Env</button></div>
+    <button id="btnAddStep">添加步骤</button>
+    <button id="btnBuildDsl">生成DSL到文本框</button>
+    <pre id="builderInfo" class="jbox"></pre>
+  </fieldset>
+
+  
+
+  <fieldset>
+    <legend>模板与DSL</legend>
+    <div class="row"><button id="btnLoadTpl" class="inline">加载模板</button><label class="inline">索引</label><input id="tplIndex" type="text" value="0" class="inline"><button id="btnUseTpl" class="inline">写入到DSL</button></div>
+    <div id="tplList" class="cards"></div>
+    <div class="row"><label>DSL JSON</label></div>
+    <textarea id="dsl"></textarea>
+    <button id="btnStart">POST /api/v1/tasks/start</button>
+    <pre id="startResult" class="jbox"></pre>
+  </fieldset>
+
+  <fieldset>
+    <legend>软件安装适配器</legend>
+    <div class="row"><label>servers</label><input id="siServers" type="text" placeholder="ip1,ip2"></div>
+    <div class="row"><label>package</label><input id="siPkg" type="text" value="htop"></div>
+    <div class="row"><label>parallel</label><input id="siParallel" type="checkbox" checked></div>
+    <div class="row"><label>retryCount</label><input id="siRetry" type="text" value="1"></div>
+    <div class="row"><label>updateSystem</label><input id="siUpdate" type="checkbox" checked></div>
+    <div class="row"><label>customScript</label><input id="siScript" type="text"></div>
+    <button id="btnSIStart">POST /api/v1/software/install/start</button>
+    <pre id="siResult" class="jbox"></pre>
+  </fieldset>
+
+  <script>
+    const qs = id => document.getElementById(id)
+    const state = { token: "", templates: [] }
+    function url(p) { return qs("baseUrl").value.replace(/\/$/, "") + p }
+    function authHeaders() { const t = state.token; return t ? { "Authorization": "Bearer " + t } : {} }
+    function setMsg(el, obj) { el.className = "jbox"; el.textContent = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2) }
+    function setJson(el, obj) { el.className = "jbox"; el.textContent = JSON.stringify(obj, null, 2) }
+    function setJsonPrepend(el, obj) { el.className = "jbox"; const s = JSON.stringify(obj, null, 2); el.textContent = s + "\n" + el.textContent }
+    function renderTemplates() {
+      const c = qs("tplList"); c.innerHTML = "";
+      state.templates.forEach((t, i) => {
+        const d = document.createElement("details")
+        const s = document.createElement("summary")
+        s.textContent = (t.category || "template") + " - " + (t.name || ("#"+i))
+        const btn = document.createElement("button")
+        btn.textContent = "写入到DSL"
+        btn.onclick = () => { qs("tplIndex").value = String(i); const dsl = t.dsl || t; qs("dsl").value = JSON.stringify(dsl, null, 2) }
+        const pre = document.createElement("pre")
+        pre.className = "jbox"
+        pre.textContent = JSON.stringify(t.dsl || t, null, 2)
+        d.appendChild(s); d.appendChild(btn); d.appendChild(pre); c.appendChild(d)
+      })
+    }
+
+    qs("btnLogin").onclick = async () => {
+      const body = { username: qs("username").value, password: qs("password").value }
+      const r = await fetch(url("/api/v1/auth/login"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      const j = await r.json()
+      if (r.ok && j && j.data && j.data.accessToken) { state.token = j.data.accessToken; qs("token").value = state.token; setJson(qs("authInfo"), j) } else { setJson(qs("authInfo"), j) }
+    }
+    qs("btnRefresh").onclick = async () => { const r = await fetch(url("/api/v1/auth/refresh"), { method: "POST", headers: { ...authHeaders() } }); const j = await r.json(); if (r.ok && j && j.data && j.data.accessToken) { state.token = j.data.accessToken; qs("token").value = state.token } setJson(qs("authInfo"), j) }
+    qs("btnMe").onclick = async () => { const r = await fetch(url("/api/v1/auth/me"), { headers: { ...authHeaders() } }); const j = await r.json(); setJson(qs("authInfo"), j) }
+    qs("btnUserInfo").onclick = async () => { const r = await fetch(url("/api/v1/auth/userinfo"), { headers: { ...authHeaders() } }); const j = await r.json(); setJson(qs("authInfo"), j) }
+    qs("btnLogout").onclick = async () => { const r = await fetch(url("/api/v1/auth/logout"), { method: "POST", headers: { ...authHeaders() } }); const j = await r.json(); setJson(qs("authInfo"), j) }
+
+    qs("btnLoadTpl").onclick = async () => { const r = await fetch(url("/api/v1/tasks/templates"), { headers: { ...authHeaders() } }); const j = await r.json(); state.templates = (j && j.data && j.data.templates) ? j.data.templates : []; renderTemplates() }
+    qs("btnUseTpl").onclick = () => { const i = parseInt(qs("tplIndex").value || "0", 10); const t = state.templates[i]; const d = t && t.dsl ? t.dsl : {}; qs("dsl").value = JSON.stringify(d, null, 2) }
+
+    qs("btnStart").onclick = async () => {
+      try { const payload = JSON.parse(qs("dsl").value || "{}"); const r = await fetch(url("/api/v1/tasks/start"), { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify(payload) }); const j = await r.json(); setJson(qs("startResult"), j); if (j && j.data && j.data.task_id) { qs("taskId").value = j.data.task_id } }
+      catch(e) { setMsg(qs("startResult"), String(e)) }
+    }
+
+    
+    qs("btnWsFilter").onclick = () => renderWsTasks()
+
+    qs("btnAlerts").onclick = () => { const t = state.token; const u = url("/api/v1/ws/alerts") + (t ? ("?token=" + encodeURIComponent(t)) : ""); state.ws = new WebSocket(u); state.ws.onopen = () => setWsInfo("Alerts连接成功"); state.ws.onmessage = ev => { try { const j = JSON.parse(ev.data); handleAlertsMessage(j) } catch {} }; state.ws.onerror = () => setWsInfo("Alerts错误"); state.ws.onclose = () => setWsInfo("Alerts关闭") }
+
+    qs("btnAddEnv").onclick = () => { const k = qs("bEnvKey").value; const v = qs("bEnvVal").value; if (k) { builder.env[k] = v; setJson(qs("builderInfo"), { env: builder.env }) } }
+    const builder = { env: {}, steps: [] }
+    const stepEnv = {}
+    qs("btnAddStepEnv").onclick = () => { const k = qs("sEnvKey").value; const v = qs("sEnvVal").value; if (k) { stepEnv[k] = v; setJson(qs("builderInfo"), { stepEnv }) } }
+    qs("btnAddStep").onclick = () => { const s = { name: qs("sName").value, cd: qs("sCD").value, upload_path: qs("sUploadPath").value, upload_data: qs("sUploadData").value, run: qs("sRun").value, sudo: qs("sSudo").checked, timeout: parseInt(qs("sTimeout").value || "0", 10), depends_on: (qs("sDepends").value || "").split(",").map(x => x.trim()).filter(Boolean), on_error: qs("sOnError").value, env: { ...stepEnv } }; builder.steps.push(s); for (const k in stepEnv) delete stepEnv[k]; setJson(qs("builderInfo"), builder) }
+    qs("btnBuildDsl").onclick = () => { const payload = { name: qs("bName").value, type: qs("bType").value, started_by: qs("bStartedBy").value, targets: (qs("bTargets").value || "").split(",").map(x => x.trim()).filter(Boolean), options: { parallel: qs("bParallel").checked, timeout: parseInt(qs("bTimeout").value || "0", 10), retry: parseInt(qs("bRetry").value || "0", 10), retry_interval: parseInt(qs("bRetryInterval").value || "0", 10), env: { ...builder.env } }, steps: builder.steps.map(x => ({ name: x.name, cd: x.cd, upload_path: x.upload_path, upload_data: x.upload_data, run: x.run, sudo: x.sudo, timeout: x.timeout, depends_on: x.depends_on, on_error: x.on_error, env: x.env })) }; qs("dsl").value = JSON.stringify(payload, null, 2) }
+
+    qs("btnSIStart").onclick = async () => { const body = { servers: (qs("siServers").value || "").split(",").map(x => x.trim()).filter(Boolean), softwareType: "system", installMethod: "apt", parallelInstall: qs("siParallel").checked, timeout: 600, retryCount: parseInt(qs("siRetry").value || "0", 10), customScript: qs("siScript").value, packageManager: "apt-get", updateSystem: qs("siUpdate").checked, installDependencies: false, softwareList: [{ name: qs("siPkg").value, version: "", installMethod: "apt", selected: true }] }; const r = await fetch(url("/api/v1/software/install/start"), { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify(body) }); const j = await r.json(); setJson(qs("siResult"), j); if (j && j.data && j.data.task_id) { qs("taskId").value = j.data.task_id } }
+    state.wsTasks = {}
+    function setWsInfo(text) { const el = qs("wsInfo"); el.textContent = text }
+    function handleAlertsMessage(msg) {
+      if (msg && msg.type && Array.isArray(msg.data)) {
+        if (String(msg.type).startsWith("tasks.")) {
+          upsertTasks(msg.data)
+          setWsInfo("收到事件:" + msg.type + " 项:" + msg.data.length)
+          renderWsTasks()
+        }
+      }
+    }
+    function normTask(x) {
+      return {
+        task_id: x.task_id || x.TaskID || x.taskId || "",
+        type: x.type || x.Type || "",
+        status: x.status || x.Status || "",
+        name: x.name || x.Name || "",
+        started_by: x.started_by || x.StartedBy || "",
+        created_at: x.created_at || x.CreatedAt || "",
+        updated_at: x.updated_at || x.UpdatedAt || ""
+      }
+    }
+    function upsertTasks(arr) {
+      arr.forEach(it => { const t = normTask(it); if (t.task_id) { state.wsTasks[t.task_id] = t } })
+    }
+    function renderWsTasks() {
+      const type = qs("wsType").value.trim()
+      const status = qs("wsStatus").value.trim()
+      const container = qs("wsList")
+      const list = Object.values(state.wsTasks).filter(it => {
+        if (type && it.type !== type) return false
+        if (status && it.status !== status) return false
+        return true
+      }).sort((a,b)=> new Date(b.updated_at||b.created_at) - new Date(a.updated_at||a.created_at))
+      const alive = new Set()
+      list.forEach(it => {
+        const el = ensureTaskCard(container, it)
+        el.style.display = ""
+        alive.add(el.id)
+      })
+      Array.from(container.children).forEach(ch => {
+        if (ch.id && ch.id.startsWith("card-") && !alive.has(ch.id)) { ch.style.display = "none" }
+      })
+    }
+
+    function ensureTaskCard(container, it) {
+      let card = document.getElementById("card-"+it.task_id)
+      if (!card) {
+        card = document.createElement("div"); card.className = "card"; card.id = "card-"+it.task_id
+        const head = document.createElement("div"); head.className = "card-header"
+        const title = document.createElement("div"); title.className = "card-title"
+        const badge = document.createElement("span")
+        head.appendChild(title); head.appendChild(badge); card.appendChild(head)
+        const meta = document.createElement("div"); meta.className = "meta"; card.appendChild(meta)
+        const actions = document.createElement("div"); actions.className = "actions"
+        const btnGet = document.createElement("button"); btnGet.textContent = "详情"; btnGet.onclick = async () => { const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(it.task_id)), { headers: { ...authHeaders() } }); const j = await r.json(); showDetails(card, j) }
+        const btnCancel = document.createElement("button"); btnCancel.textContent = "取消"; btnCancel.onclick = async () => { await fetch(url("/api/v1/tasks/"+encodeURIComponent(it.task_id)), { method: "DELETE", headers: { ...authHeaders() } }); setWsInfo("已发起取消，等待事件更新") }
+        actions.appendChild(btnGet); actions.appendChild(btnCancel); card.appendChild(actions)
+        const tctl = document.createElement("div"); tctl.className = "actions tctl"
+        const lab = document.createElement("label"); lab.textContent = "server_ip"
+        const ipInput = document.createElement("input"); ipInput.type = "text"; ipInput.placeholder = "10.0.0.1"; ipInput.className = "inline"
+        const btnTG = document.createElement("button"); btnTG.textContent = "单目标查询"
+        const btnTD = document.createElement("button"); btnTD.textContent = "删除分目标"
+        const tResult = document.createElement("pre"); tResult.className = "jbox small"
+        btnTG.onclick = async () => {
+          const ip = (ipInput.value||"").trim(); if (!ip) { tResult.textContent = "请输入 server_ip"; return }
+          const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(it.task_id)+"/targets/"+encodeURIComponent(ip)), { headers: { ...authHeaders() } })
+          const j = await r.json(); tResult.textContent = JSON.stringify(j, null, 2)
+        }
+        btnTD.onclick = async () => {
+          const ip = (ipInput.value||"").trim(); if (!ip) { tResult.textContent = "请输入 server_ip"; return }
+          const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(it.task_id)+"/targets/"+encodeURIComponent(ip)), { method: "DELETE", headers: { ...authHeaders() } })
+          const j = await r.json(); tResult.textContent = JSON.stringify(j, null, 2); setWsInfo("已删除分目标记录")
+        }
+        tctl.appendChild(lab); tctl.appendChild(ipInput); tctl.appendChild(btnTG); tctl.appendChild(btnTD); card.appendChild(tctl); card.appendChild(tResult)
+        container.appendChild(card)
+      }
+      const head = card.querySelector('.card-header')
+      const title = head.querySelector('.card-title')
+      const badge = head.querySelector('span')
+      title.textContent = (it.name||it.type||"task") + " [" + it.task_id + "]"
+      badge.className = badgeClass(it.status)
+      badge.textContent = it.status
+      const meta = card.querySelector('.meta')
+      meta.textContent = "type=" + it.type + " started_by=" + (it.started_by||"") + " created_at=" + it.created_at + " updated_at=" + (it.updated_at||"")
+      return card
+    }
+    function badgeClass(status) {
+      const s = String(status||"").toLowerCase()
+      if (s === "running") return "badge running"
+      if (s === "completed") return "badge completed"
+      if (s === "failed") return "badge failed"
+      if (s === "cancelled") return "badge cancelled"
+      return "badge"
+    }
+    function taskCard(it) {
+      const card = document.createElement("div"); card.className = "card"
+      const head = document.createElement("div"); head.className = "card-header"
+      const title = document.createElement("div"); title.className = "card-title"; title.textContent = (it.name||it.type||"task") + " [" + it.task_id + "]"
+      const badge = document.createElement("span"); badge.className = badgeClass(it.status); badge.textContent = it.status
+      head.appendChild(title); head.appendChild(badge); card.appendChild(head)
+      const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = "type=" + it.type + " started_by=" + (it.started_by||"") + " created_at=" + it.created_at + " updated_at=" + (it.updated_at||"")
+      card.appendChild(meta)
+      const actions = document.createElement("div"); actions.className = "actions"
+      const btnGet = document.createElement("button"); btnGet.textContent = "详情"; btnGet.onclick = async () => { const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(it.task_id)), { headers: { ...authHeaders() } }); const j = await r.json(); showDetails(card, j) }
+      const btnCancel = document.createElement("button"); btnCancel.textContent = "取消"; btnCancel.onclick = async () => { await fetch(url("/api/v1/tasks/"+encodeURIComponent(it.task_id)), { method: "DELETE", headers: { ...authHeaders() } }); setWsInfo("已发起取消，等待事件更新") }
+      const btnLT = document.createElement("button"); btnLT.textContent = "任务日志"; btnLT.onclick = async () => { const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(it.task_id)+"/logs"), { headers: { ...authHeaders() } }); const j = await r.json(); showDetails(card, j) }
+      actions.appendChild(btnGet); actions.appendChild(btnCancel); actions.appendChild(btnLT); card.appendChild(actions)
+      return card
+    }
+    function showDetails(card, j) {
+      const data = j && j.data ? j.data : j
+      const targets = (data && data.targets) ? data.targets : []
+      const wrap = document.createElement('div')
+      const title = document.createElement('div'); title.className = 'meta'; title.textContent = '分目标执行记录'
+      wrap.appendChild(title)
+      targets.forEach(t => {
+        const dd = document.createElement('details')
+        const sm = document.createElement('summary')
+        sm.textContent = (t.ServerIP||t.server_ip||'') + ' [' + (t.Status||t.status||'') + ']'
+        dd.appendChild(sm)
+        const tl = document.createElement('ul'); tl.className = 'timeline'
+        let logs = t.Logs||t.logs||[]
+        if (typeof logs === 'string') {
+          try { logs = JSON.parse(logs) } catch {}
+        }
+        if (Array.isArray(logs)) {
+          logs.sort((a,b)=> new Date(a.time||0) - new Date(b.time||0))
+          logs.forEach(item => {
+            const li = document.createElement('li')
+            const tm = document.createElement('div'); tm.className = 'tl-time'; tm.textContent = String(item.time||'')
+            const ph = document.createElement('div'); ph.className = 'tl-phase'; ph.textContent = String(item.phase||'')
+            const dt = document.createElement('div'); dt.className = 'tl-detail'; dt.textContent = String(item.detail||'')
+            const ok = document.createElement('span'); ok.className = 'badge ' + ((item.ok===false)?'err':'ok'); ok.textContent = (item.ok===false)?'失败':'成功'
+            li.appendChild(tm); li.appendChild(ph); li.appendChild(dt); li.appendChild(ok)
+            tl.appendChild(li)
+          })
+        }
+        dd.appendChild(tl)
+        wrap.appendChild(dd)
+      })
+      const pre = document.createElement("pre"); pre.className = "jbox"; pre.textContent = JSON.stringify(j, null, 2)
+      wrap.appendChild(pre)
+      card.appendChild(wrap)
+    }
+    function handleAlertsMessage(j) {
+      if (j && j.type && j.data) {
+        const t = String(j.type)
+        if (t.startsWith("tasks.")) { if (Array.isArray(j.data)) { upsertTasks(j.data); setWsInfo("收到事件:"+t+" 项:"+j.data.length); renderWsTasks() } }
+      }
+    }
+    function disableLegacyPanels() {
+      document.querySelectorAll('legend').forEach(lg => {
+        const txt = (lg.textContent||'').trim()
+        if (txt === '任务列表' || txt === 'WebSocket') {
+          const fs = lg.parentElement; if (fs) { fs.style.display = 'none' }
+        }
+      })
+    }
+    disableLegacyPanels()
+
+    qs("btnCtlGet").onclick = async () => {
+      const id = qs("ctlTaskId").value.trim()
+      if (!id) { qs("ctlResult").textContent = "请输入 task_id"; return }
+      const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(id)), { headers: { ...authHeaders() } })
+      const j = await r.json(); setJson(qs("ctlResult"), j)
+    }
+    qs("btnCtlCancel").onclick = async () => {
+      const id = qs("ctlTaskId").value.trim()
+      if (!id) { qs("ctlResult").textContent = "请输入 task_id"; return }
+      const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(id)), { method: "DELETE", headers: { ...authHeaders() } })
+      const j = await r.json(); setJson(qs("ctlResult"), j); setWsInfo("已发起取消，等待事件更新")
+    }
+    qs("btnCtlHardDel").onclick = async () => {
+      const id = qs("ctlTaskId").value.trim()
+      if (!id) { qs("ctlResult").textContent = "请输入 task_id"; return }
+      const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(id)+"/hard_delete"), { method: "DELETE", headers: { ...authHeaders() } })
+      const j = await r.json(); setJson(qs("ctlResult"), j); setWsInfo("已执行硬删除")
+    }
+    qs("btnCtlTargets").onclick = async () => {
+      const id = qs("ctlTaskId").value.trim()
+      if (!id) { qs("ctlResult").textContent = "请输入 task_id"; return }
+      const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(id)+"/targets"), { headers: { ...authHeaders() } })
+      const j = await r.json(); setJson(qs("ctlResult"), j)
+    }
+    qs("btnCtlTargetGet").onclick = async () => {
+      const id = qs("ctlTaskId").value.trim()
+      const ip = qs("ctlTargetIP").value.trim()
+      if (!id || !ip) { qs("ctlResult").textContent = "请输入 task_id 和 server_ip"; return }
+      const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(id)+"/targets/"+encodeURIComponent(ip)), { headers: { ...authHeaders() } })
+      const j = await r.json(); setJson(qs("ctlResult"), j)
+    }
+    qs("btnCtlTargetDel").onclick = async () => {
+      const id = qs("ctlTaskId").value.trim()
+      const ip = qs("ctlTargetIP").value.trim()
+      if (!id || !ip) { qs("ctlResult").textContent = "请输入 task_id 和 server_ip"; return }
+      const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(id)+"/targets/"+encodeURIComponent(ip)), { method: "DELETE", headers: { ...authHeaders() } })
+      const j = await r.json(); setJson(qs("ctlResult"), j); setWsInfo("已删除分目标记录")
+    }
+    qs("btnCtlRetry").onclick = async () => {
+      const id = qs("ctlTaskId").value.trim()
+      if (!id) { qs("ctlResult").textContent = "请输入 task_id"; return }
+      const ips = (qs("ctlRetryTargets").value||"").split(',').map(s=>s.trim()).filter(Boolean)
+      const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(id)+"/retry"), { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify({ targets: ips }) })
+      const j = await r.json(); setJson(qs("ctlResult"), j); setWsInfo("已发起重试，等待事件更新")
+    }
+    qs("btnCtlLogsTask").onclick = async () => {
+      const id = qs("ctlTaskId").value.trim()
+      if (!id) { qs("ctlResult").textContent = "请输入 task_id"; return }
+      const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(id)+"/logs"), { headers: { ...authHeaders() } })
+      const j = await r.json(); setJson(qs("ctlResult"), j)
+    }
+    qs("btnCtlLogsIP").onclick = async () => {
+      const id = qs("ctlTaskId").value.trim()
+      const ip = qs("ctlLogsIP").value.trim()
+      if (!id || !ip) { qs("ctlResult").textContent = "请输入 task_id 和 server_ip"; return }
+      const r = await fetch(url("/api/v1/tasks/"+encodeURIComponent(id)+"/logs/"+encodeURIComponent(ip)), { headers: { ...authHeaders() } })
+      const j = await r.json(); setJson(qs("ctlResult"), j)
+    }
+  </script>
+</body>
+</html>

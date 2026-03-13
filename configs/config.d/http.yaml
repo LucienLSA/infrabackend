@@ -1,0 +1,18 @@
+http:
+  # 监听地址：0.0.0.0 对外暴露
+  host: "0.0.0.0"
+  # 端口：开发默认 3000，生产覆盖为 3000
+  port: 3000
+  # 读取超时：读取请求体的最大时长
+  readTimeout: 15s
+  # 写入超时：写回响应的最大时长
+  writeTimeout: 15s
+  # 空闲保持：keep-alive 连接的闲置超时
+  idleTimeout: 60s
+  cors:
+    allowedOrigins: ["*"]
+    allowedMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
+    allowedHeaders: ["Authorization", "Content-Type", "X-Requested-With", "X-Request-ID"]
+    exposedHeaders: ["X-Request-ID"]
+    allowCredentials: true
+    maxAge: 10m

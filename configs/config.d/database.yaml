@@ -1,0 +1,14 @@
+# DSN 只是示例，生产请用 AIDOC_DATABASE_DSN 覆盖。
+database:
+  # 数据库连接串（DSN）
+  dsn: "root:root@tcp(127.0.0.1:3306)/aidoc?charset=utf8mb4&parseTime=True&loc=Local"
+  # 最大空闲连接数
+  maxIdleConns: 10
+  # 最大打开连接数
+  maxOpenConns: 50
+  # 单连接最大存活时间
+  connMaxLifetime: 1h
+  # 空闲连接最大保留时间
+  connMaxIdleTime: 15m
+  # 是否自动迁移数据库
+  autoMigrate: true

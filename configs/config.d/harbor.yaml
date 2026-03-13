@@ -1,0 +1,11 @@
+# Harbor 镜像仓库配置
+harbor:
+  # Harbor API 地址
+  # 注意：使用HTTP协议，避免TLS证书验证问题（开发环境）
+  api_url: "http://192.168.110.142/api/v2.0"
+  # Harbor 登录用户名
+  username: "admin"
+  # Harbor 登录密码
+  password: "Harbor12345"
+  # 连接超时时间（秒）
+  timeout: 10

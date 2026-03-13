@@ -1,0 +1,252 @@
+{
+  "PATH_JSON": {
+    "type": "file",
+    "path_type": "relative",
+    "path_prefix": "ROOT_PATH",
+    "PATH": "conf/path.json",
+    "desc": ""
+  },
+  "LOGS_DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "ROOT_PATH",
+    "PATH": "logs",
+    "desc": ""
+  },
+  "CONF_DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "ROOT_PATH",
+    "PATH": "conf",
+    "desc": ""
+  },
+  "TOOLS_DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "ROOT_PATH",
+    "PATH": "tools/platform",
+    "desc": ""
+  },
+  "PACKAGES_DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "ROOT_PATH",
+    "PATH": "tools/platform/packages",
+    "desc": ""
+  },
+  "FILE_memg80": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "PACKAGES_DIR",
+    "PATH": "memtestG80-master.tgz",
+    "desc": ""
+  },
+  "FILE_FD_H": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "PACKAGES_DIR",
+    "PATH": "Hoper_fieldiag_629-24287-XXXX-FLD-42658.tgz",
+    "desc": ""
+  },
+  "FILE_gpu_burn": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "PACKAGES_DIR",
+    "PATH": "gpu-burn-master.tgz",
+    "desc": ""
+  },
+  "FILE_nccl_test": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "PACKAGES_DIR",
+    "PATH": "nccl-tests-2.13.12.tgz",
+    "desc": ""
+  },
+  "blacklist-nv": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "CONF_DIR",
+    "PATH": "test_args/blacklist-nv.conf",
+    "desc": ""
+  },
+  "nv_bwt": {
+    "type": "file",
+    "path_type": "relative",
+    "path_prefix": "TOOLS_DIR",
+    "PATH": "bandwidthTest",
+    "desc": ""
+  },
+  "p2p_test": {
+    "type": "file",
+    "path_type": "relative",
+    "path_prefix": "TOOLS_DIR",
+    "PATH": "p2pBandwidthLatencyTest",
+    "desc": ""
+  },
+  "peakTOPS": {
+    "type": "file",
+    "path_type": "relative",
+    "path_prefix": "TOOLS_DIR",
+    "PATH": "peakTOPS",
+    "desc": ""
+  },
+  "MLC": {
+    "type": "file",
+    "path_type": "relative",
+    "path_prefix": "TOOLS_DIR",
+    "PATH": "mlc",
+    "desc": ""
+  },
+  "FILE_mprime": {
+    "type": "file",
+    "path_type": "relative",
+    "path_prefix": "PACKAGES_DIR",
+    "PATH": "mprime.tgz",
+    "desc": ""
+  },
+  "cpu_pi": {
+    "type": "file",
+    "path_type": "relative",
+    "path_prefix": "PACKAGES_DIR",
+    "PATH": "y-cruncher_v0.8.6.9545-static.tgz",
+    "desc": ""
+  },
+  "CMD_JSON": {
+    "type": "file",
+    "path_type": "relative",
+    "path_prefix": "CONF_DIR",
+    "PATH": "cmds.json",
+    "desc": ""
+  },
+  "baseline_gpu": {
+    "type": "file",
+    "path_type": "relative",
+    "path_prefix": "ROOT_PATH",
+    "PATH": "conf/baselines/GPU/baseline_GPU.json",
+    "desc": ""
+  },
+  "RUN_DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "ROOT_PATH",
+    "PATH": "rundir",
+    "desc": ""
+  },
+  "tool_dir": {
+    "desc": "",
+    "PATH": "tools"
+  },
+  "test_path": {
+    "type": "directory",
+    "path_type": "absolute",
+    "PATH": "/root/conf/path.json",
+    "desc": ""
+  },
+  "bwt": {
+    "desc": "",
+    "path_prefix": "ROOT_DIR",
+    "PATH": "bandwidthTest"
+  },
+  "CMD_JOSN": {
+    "path_prefix": "ROOT_DIR",
+    "PATH": "conf/path.json",
+    "desc": ""
+  },
+  "OPERATIONS_ROOT_DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "ROOT_PATH",
+    "PATH": "conf/operations",
+    "desc": ""
+  },
+  "OPERATIONS_DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "OPERATIONS_ROOT_DIR",
+    "PATH": "conf/operations/operations",
+    "desc": ""
+  },
+  "OPERATIONS_JSON": {
+    "type": "file",
+    "path_type": "relative",
+    "path_prefix": "OPERATIONS_DIR",
+    "PATH": "operations.json",
+    "desc": ""
+  },
+  "ACTIONS_DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "OPERATIONS_ROOT_DIR",
+    "PATH": "actions",
+    "desc": ""
+  },
+  "ACTIONS_JSON": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "ACTIONS_DIR",
+    "PATH": "actions.json",
+    "desc": ""
+  },
+  "SET_DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "OPERATIONS_ROOT_DIR",
+    "PATH": "task_sets",
+    "desc": ""
+  },
+  "SET_JSON": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "SET_DIR",
+    "PATH": "task_sets.json",
+    "desc": ""
+  },
+  "CASE-DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "ROOT_PATH",
+    "PATH": "testcases",
+    "desc": ""
+  },
+  "BUILT-IN-CASE-DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "CASE-DIR",
+    "PATH": "built_in_cases",
+    "desc": ""
+  },
+  "SHELL-CASE-DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "CASE-DIR",
+    "PATH": "custom_shell",
+    "desc": ""
+  },
+  "PYTHON-CASE-DIR": {
+    "type": "directory",
+    "path_type": "relative",
+    "path_prefix": "CASE-DIR",
+    "PATH": "custom_python",
+    "desc": ""
+  },
+  "BASELINES_DIR": {
+    "path_prefix": "ROOT_DIR",
+    "PATH": "conf/baselines",
+    "desc": ""
+  },
+  "BOOMS_DIR": {
+    "path_prefix": "ROOT_DIR",
+    "PATH": "conf/booms",
+    "desc": ""
+  },
+  "TEST_ARGS_DIR": {
+    "path_prefix": "ROOT_DIR",
+    "PATH": "conf/test_args",
+    "desc": ""
+  },
+  "FUNCS_DIR": {
+    "path_prefix": "ROOT_DIR",
+    "PATH": "funcs",
+    "desc": ""
+  }
+}

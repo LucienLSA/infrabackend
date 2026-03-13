@@ -1,0 +1,146 @@
+# 默认敏感值只为开发/演示，生产请用 AIDOC_AUTH_SECRET 覆盖。
+auth:
+  # 访问令牌有效期
+  tokenTTL: 1h
+  # 刷新令牌有效期
+  refreshTTL: 336h
+  sessions:
+    maxPerUser: 5
+  revocation:
+    enabled: true
+    backend: "mysql"
+  security:
+    refreshPepper: "change-pepper"
+  # 用于签名的密钥（开发示例，生产用环境变量覆盖）
+  secret: "change-me"
+  # 令牌签发者（issuer），用于校验
+  issuer: "aidoc-backend"
+  seedAdmin:
+    enabled: true
+    password: "admin123"
+    nickname: "管理员"
+  # 公共路由（无需认证）
+  public:
+    - { method: "POST", path: "/api/v1/auth/login" }
+    - { method: "POST", path: "/api/v1/auth/refresh" }
+    - { method: "GET",  path: "/api/v1/status" }
+    # EnvCheck 公共接口
+    - { method: "GET",  path: "/api/v1/env-check/excel-data" }
+    - { method: "POST", path: "/api/v1/env-check/upload-lld" }
+    - { method: "POST", path: "/api/v1/env-check/apply-parse-result" }
+    - { method: "GET",  path: "/api/v1/env-check/servers" }
+    - { method: "POST", path: "/api/v1/env-check/batch-check" }
+    - { method: "POST", path: "/api/v1/env-check/execute-check/*" }
+    - { method: "GET",  path: "/api/v1/env-check/config/default/*" }
+    # GPU Server stats 公共接口
+    - { method: "GET",  path: "/api/v1/gpu/server/stats" }
+  # 授权策略（集中路由层按 roles 统一校验）
+  policy:
+    # System
+    - { method: "GET",    path: "/api/v1/system/status",   requiredRoles: [] }
+    - { method: "GET",    path: "/api/v1/system/menu",     requiredRoles: ["menu"] }
+    # Auth（受保护但不限定角色）
+    - { method: "POST",   path: "/api/v1/auth/logout",     requiredRoles: [] }
+    - { method: "POST",   path: "/api/v1/auth/refresh",    requiredRoles: [] }
+    - { method: "GET",    path: "/api/v1/auth/me",         requiredRoles: [] }
+    - { method: "GET",    path: "/api/v1/auth/userinfo",   requiredRoles: [] }
+    # Auth 用户管理
+    - { method: "POST",   path: "/api/v1/auth/users",      requiredRoles: ["auth"] }
+    - { method: "PUT",    path: "/api/v1/auth/users/*",    requiredRoles: ["auth"] }
+    - { method: "DELETE", path: "/api/v1/auth/users/*",    requiredRoles: ["auth"] }
+    - { method: "GET",    path: "/api/v1/auth/users",      requiredRoles: ["auth"] }
+    # Server list
+    - { method: "GET",    path: "/api/v1/server/list",        requiredRoles: ["server_list"] }
+    - { method: "GET",    path: "/api/v1/server/list/stats",  requiredRoles: ["server_list"] }
+    # GPU
+    - { method: "GET",    path: "/api/v1/gpu/server",       requiredRoles: ["gpu_server:read"] }
+    - { method: "GET",    path: "/api/v1/gpu/server/stats", requiredRoles: ["gpu_server:read"] }
+    - { method: "POST",   path: "/api/v1/gpu/server/refresh", requiredRoles: ["gpu_server:write"] }
+    - { method: "GET",    path: "/api/v1/gpu/server/refresh/stream", requiredRoles: ["gpu_server:read"] }
+    - { method: "GET",    path: "/api/v1/gpu/server/*",     requiredRoles: ["gpu_server:read"] }
+    # CPU
+    - { method: "GET",    path: "/api/v1/cpu/server",       requiredRoles: ["cpu_server:read"] }
+    - { method: "GET",    path: "/api/v1/cpu/server/stats", requiredRoles: ["cpu_server:read"] }
+    - { method: "POST",   path: "/api/v1/cpu/server/refresh", requiredRoles: ["cpu_server:write"] }
+    - { method: "POST",   path: "/api/v1/cpu/server/test-connection", requiredRoles: ["cpu_server:write"] }
+    - { method: "GET",    path: "/api/v1/cpu/server/refresh/stream", requiredRoles: ["cpu_server:read"] }
+    - { method: "GET",    path: "/api/v1/cpu/server/*",     requiredRoles: ["cpu_server:read"] }
+    # Storage
+    - { method: "GET",    path: "/api/v1/storage/server",   requiredRoles: ["storage_server:read"] }
+    - { method: "GET",    path: "/api/v1/storage/server/stats", requiredRoles: ["storage_server:read"] }
+    - { method: "POST",   path: "/api/v1/storage/server/refresh", requiredRoles: ["storage_server:write"] }
+    - { method: "GET",    path: "/api/v1/storage/server/refresh/stream", requiredRoles: ["storage_server:read"] }
+    - { method: "GET",    path: "/api/v1/storage/server/*", requiredRoles: ["storage_server:read"] }
+    # EnvCheck
+    - { method: "GET",    path: "/api/v1/env-check/servers", requiredRoles: ["env_check:read"] }
+    - { method: "GET",    path: "/api/v1/env-check/servers/*", requiredRoles: ["env_check:read"] }
+    - { method: "GET",    path: "/api/v1/env-check/history", requiredRoles: ["env_check:read"] }
+    - { method: "GET",    path: "/api/v1/env-check/stats", requiredRoles: ["env_check:read"] }
+    - { method: "GET",    path: "/api/v1/env-check/excel-data", requiredRoles: ["env_check:read"] }
+    - { method: "GET",    path: "/api/v1/env-check/deployment-progress", requiredRoles: ["env_check:read"] }
+    - { method: "GET",    path: "/api/v1/env-check/upload-history", requiredRoles: ["env_check:read"] }
+    - { method: "GET",    path: "/api/v1/env-check/config", requiredRoles: ["env_check:read"] }
+    - { method: "POST",   path: "/api/v1/env-check/config", requiredRoles: ["env_check:write"] }
+    - { method: "GET",    path: "/api/v1/env-check/config/*", requiredRoles: ["env_check:read"] }
+    - { method: "PUT",    path: "/api/v1/env-check/config/*", requiredRoles: ["env_check:write"] }
+    - { method: "DELETE", path: "/api/v1/env-check/config/*", requiredRoles: ["env_check:write"] }
+    - { method: "GET",    path: "/api/v1/env-check/config/default/*", requiredRoles: ["env_check:read"] }
+    - { method: "GET",    path: "/api/v1/env-check/config/stats/summary", requiredRoles: ["env_check:read"] }
+    - { method: "GET",    path: "/api/v1/env-check/execution/summary/*", requiredRoles: ["env_check:read"] }
+    - { method: "POST",   path: "/api/v1/env-check/batch-check", requiredRoles: ["env_check:write"] }
+    - { method: "POST",   path: "/api/v1/env-check/execute-check/*", requiredRoles: ["env_check:write"] }
+    - { method: "GET",    path: "/api/v1/env-check/execution/results/*", requiredRoles: ["env_check:read"] }
+    - { method: "GET",    path: "/api/v1/env-check/execution/batch-summary", requiredRoles: ["env_check:read"] }
+    - { method: "GET",    path: "/api/v1/env-check/tasks", requiredRoles: ["env_check:read"] }
+    - { method: "POST",   path: "/api/v1/env-check/tasks", requiredRoles: ["env_check:write"] }
+    - { method: "GET",    path: "/api/v1/env-check/tasks/*", requiredRoles: ["env_check:read"] }
+    - { method: "POST",   path: "/api/v1/env-check/refresh/*", requiredRoles: ["env_check:write"] }
+    - { method: "POST",   path: "/api/v1/env-check/refresh-all", requiredRoles: ["env_check:write"] }
+    - { method: "POST",   path: "/api/v1/env-check/upload-lld", requiredRoles: ["env_check:write"] }
+    - { method: "POST",   path: "/api/v1/env-check/apply-parse-result", requiredRoles: ["env_check:write"] }
+    # Connection Table
+    - { method: "POST",   path: "/api/v1/connection/table/upload", requiredRoles: ["connection_table:write"] }
+    - { method: "GET",    path: "/api/v1/connection/table/connections", requiredRoles: ["connection_table:read"] }
+    - { method: "GET",    path: "/api/v1/connection/table/devices", requiredRoles: ["connection_table:read"] }
+    - { method: "GET",    path: "/api/v1/connection/table/ports", requiredRoles: ["connection_table:read"] }
+    - { method: "GET",    path: "/api/v1/connection/table/cables", requiredRoles: ["connection_table:read"] }
+    - { method: "GET",    path: "/api/v1/connection/table/stats", requiredRoles: ["connection_table:read"] }
+    - { method: "GET",    path: "/api/v1/connection/table/export", requiredRoles: ["connection_table:read"] }
+    - { method: "GET",    path: "/api/v1/connection/table/devices/export", requiredRoles: ["connection_table:read"] }
+    - { method: "GET",    path: "/api/v1/connection/table/ports/export", requiredRoles: ["connection_table:read"] }
+    - { method: "GET",    path: "/api/v1/connection/table/cables/export", requiredRoles: ["connection_table:read"] }
+    - { method: "DELETE", path: "/api/v1/connection/table/clear", requiredRoles: ["connection_table:write"] }
+    # Software Repo
+    - { method: "GET",    path: "/api/v1/software/repo/packages", requiredRoles: ["software_repo:read"] }
+    - { method: "POST",   path: "/api/v1/software/repo/packages", requiredRoles: ["software_repo:write"] }
+    - { method: "PUT",    path: "/api/v1/software/repo/packages/*", requiredRoles: ["software_repo:write"] }
+    - { method: "DELETE", path: "/api/v1/software/repo/packages/*", requiredRoles: ["software_repo:write"] }
+    # Software Install
+    - { method: "POST",   path: "/api/v1/software/install/start", requiredRoles: ["software_install:write"] }
+    - { method: "GET",    path: "/api/v1/software/install/tasks", requiredRoles: ["software_install:read"] }
+    - { method: "GET",    path: "/api/v1/software/install/tasks/*", requiredRoles: ["software_install:read"] }
+    - { method: "DELETE", path: "/api/v1/software/install/tasks/*", requiredRoles: ["software_install:write"] }
+    - { method: "POST",   path: "/api/v1/software/install/tasks/*/retry", requiredRoles: ["software_install:write"] }
+    # Generic Tasks Service
+    - { method: "POST",   path: "/api/v1/tasks/start", requiredRoles: ["tasks:write"] }
+    - { method: "GET",    path: "/api/v1/tasks", requiredRoles: ["tasks:read"] }
+    - { method: "GET",    path: "/api/v1/tasks/*", requiredRoles: ["tasks:read"] }
+    - { method: "DELETE", path: "/api/v1/tasks/*", requiredRoles: ["tasks:write"] }
+    - { method: "POST",   path: "/api/v1/tasks/*/retry", requiredRoles: ["tasks:write"] }
+    - { method: "DELETE", path: "/api/v1/tasks/*/hard_delete", requiredRoles: ["tasks:write"] }
+    - { method: "GET",    path: "/api/v1/tasks/*/targets", requiredRoles: ["tasks:read"] }
+    - { method: "GET",    path: "/api/v1/tasks/*/targets/*", requiredRoles: ["tasks:read"] }
+    - { method: "DELETE", path: "/api/v1/tasks/*/targets/*", requiredRoles: ["tasks:write"] }
+    - { method: "GET",    path: "/api/v1/tasks/*/logs", requiredRoles: ["tasks:read"] }
+    - { method: "GET",    path: "/api/v1/tasks/*/logs/*", requiredRoles: ["tasks:read"] }
+    - { method: "GET",    path: "/api/v1/tasks/templates", requiredRoles: ["tasks:read"] }
+    - { method: "GET",    path: "/api/v1/tasks/ws", requiredRoles: ["tasks:read"] }
+    # WebSocket
+    - { method: "GET",    path: "/api/v1/ws/terminal",     requiredRoles: ["ws-terminal"] }
+    - { method: "GET",    path: "/api/v1/ws/alerts",       requiredRoles: ["ws-alerts"] }
+    - { method: "GET",    path: "/api/v1/tasks/ws",        requiredRoles: [] }
+    # SSH
+    - { method: "POST",   path: "/api/v1/ssh/task",        requiredRoles: ["tasks:write"] }
+    - { method: "GET",    path: "/api/v1/ssh/task/*",      requiredRoles: ["tasks:read"] }
+    - { method: "POST",   path: "/api/v1/ssh/upload",      requiredRoles: ["tasks:write"] }
+    - { method: "GET",    path: "/api/v1/ssh/upload/*",    requiredRoles: ["tasks:read"] }

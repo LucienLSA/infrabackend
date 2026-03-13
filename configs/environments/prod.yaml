@@ -1,0 +1,8 @@
+# 生产默认：日志 info、端口 3000；敏感信息请走环境变量。
+log:
+  level: "info"
+http:
+  port: 3000
+ssh:
+  username: "root"
+  password: "Zxcasd!@#"
