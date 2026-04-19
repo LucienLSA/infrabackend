@@ -24,9 +24,11 @@ func (r *Repository) ListServers(ctx context.Context, filters Filters) ([]Server
 	// 构建联合查询 SQL
 	unionSQL := `
 		(
-			SELECT id, name, ip_address, 'gpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, gpu_count, gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, created_at, updated_at, ssh_port, ssh_username, ssh_password FROM gpu_servers
+			SELECT id, name, ip_address, 'gpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, gpu_count, gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password FROM gpu_servers
 			UNION ALL
-			SELECT id, name, ip_address, 'cpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, created_at, updated_at, ssh_port, ssh_username, ssh_password FROM cpu_servers
+			SELECT id, name, ip_address, 'cpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password FROM cpu_servers
+			UNION ALL
+			SELECT id, name, ip_address, 'storage-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password FROM storage_servers
 		) as servers
 	`
 
@@ -68,16 +70,23 @@ func (r *Repository) ListServers(ctx context.Context, filters Filters) ([]Server
 func (r *Repository) FindServerByID(ctx context.Context, id int) (*ServerModel, error) {
 	// 先从 GPU 服务器表查询
 	var gpuServer ServerModel
-	gpuQuery := r.db.WithContext(ctx).Table("gpu_servers").Select("id, name, ip_address, 'gpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, gpu_count, gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, created_at, updated_at, ssh_port, ssh_username, ssh_password").Where("id = ?", id)
+	gpuQuery := r.db.WithContext(ctx).Table("gpu_servers").Select("id, name, ip_address, 'gpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, gpu_count, gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password").Where("id = ?", id)
 	if err := gpuQuery.First(&gpuServer).Error; err == nil {
 		return &gpuServer, nil
 	}
 
 	// 再从 CPU 服务器表查询
 	var cpuServer ServerModel
-	cpuQuery := r.db.WithContext(ctx).Table("cpu_servers").Select("id, name, ip_address, 'cpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, created_at, updated_at, ssh_port, ssh_username, ssh_password").Where("id = ?", id)
+	cpuQuery := r.db.WithContext(ctx).Table("cpu_servers").Select("id, name, ip_address, 'cpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password").Where("id = ?", id)
 	if err := cpuQuery.First(&cpuServer).Error; err == nil {
 		return &cpuServer, nil
+	}
+
+	// 最后从存储服务器表查询
+	var storageServer ServerModel
+	storageQuery := r.db.WithContext(ctx).Table("storage_servers").Select("id, name, ip_address, 'storage-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password").Where("id = ?", id)
+	if err := storageQuery.First(&storageServer).Error; err == nil {
+		return &storageServer, nil
 	}
 
 	return nil, gorm.ErrRecordNotFound
@@ -170,16 +179,23 @@ func (r *Repository) CreateDeviceInfo(ctx context.Context, model *DeviceInfoMode
 func (r *Repository) FindEnvServer(ctx context.Context, id int) (*ServerModel, error) {
 	// 先从 GPU 服务器表查询
 	var gpuServer ServerModel
-	gpuQuery := r.db.WithContext(ctx).Table("gpu_servers").Select("id, name, ip_address, 'gpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, gpu_count, gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, created_at, updated_at, ssh_port, ssh_username, ssh_password").Where("id = ?", id)
+	gpuQuery := r.db.WithContext(ctx).Table("gpu_servers").Select("id, name, ip_address, 'gpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, gpu_count, gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password").Where("id = ?", id)
 	if err := gpuQuery.First(&gpuServer).Error; err == nil {
 		return &gpuServer, nil
 	}
 
 	// 再从 CPU 服务器表查询
 	var cpuServer ServerModel
-	cpuQuery := r.db.WithContext(ctx).Table("cpu_servers").Select("id, name, ip_address, 'cpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, created_at, updated_at, ssh_port, ssh_username, ssh_password").Where("id = ?", id)
+	cpuQuery := r.db.WithContext(ctx).Table("cpu_servers").Select("id, name, ip_address, 'cpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password").Where("id = ?", id)
 	if err := cpuQuery.First(&cpuServer).Error; err == nil {
 		return &cpuServer, nil
+	}
+
+	// 最后从存储服务器表查询
+	var storageServer ServerModel
+	storageQuery := r.db.WithContext(ctx).Table("storage_servers").Select("id, name, ip_address, 'storage-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password").Where("id = ?", id)
+	if err := storageQuery.First(&storageServer).Error; err == nil {
+		return &storageServer, nil
 	}
 
 	return nil, gorm.ErrRecordNotFound
@@ -198,16 +214,23 @@ func (r *Repository) ListServerIDs(ctx context.Context) ([]int, error) {
 func (r *Repository) FindServerByIP(ctx context.Context, ip string) (*ServerModel, error) {
 	// 先从 GPU 服务器表查询
 	var gpuServer ServerModel
-	gpuQuery := r.db.WithContext(ctx).Table("gpu_servers").Select("id, name, ip_address, 'gpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, gpu_count, gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, created_at, updated_at, ssh_port, ssh_username, ssh_password").Where("ip_address = ?", ip)
+	gpuQuery := r.db.WithContext(ctx).Table("gpu_servers").Select("id, name, ip_address, 'gpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, gpu_count, gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password").Where("ip_address = ?", ip)
 	if err := gpuQuery.First(&gpuServer).Error; err == nil {
 		return &gpuServer, nil
 	}
 
 	// 再从 CPU 服务器表查询
 	var cpuServer ServerModel
-	cpuQuery := r.db.WithContext(ctx).Table("cpu_servers").Select("id, name, ip_address, 'cpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, created_at, updated_at, ssh_port, ssh_username, ssh_password").Where("ip_address = ?", ip)
+	cpuQuery := r.db.WithContext(ctx).Table("cpu_servers").Select("id, name, ip_address, 'cpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password").Where("ip_address = ?", ip)
 	if err := cpuQuery.First(&cpuServer).Error; err == nil {
 		return &cpuServer, nil
+	}
+
+	// 最后从存储服务器表查询
+	var storageServer ServerModel
+	storageQuery := r.db.WithContext(ctx).Table("storage_servers").Select("id, name, ip_address, 'storage-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password").Where("ip_address = ?", ip)
+	if err := storageQuery.First(&storageServer).Error; err == nil {
+		return &storageServer, nil
 	}
 
 	return nil, gorm.ErrRecordNotFound
@@ -255,20 +278,28 @@ func (r *Repository) ListServersByIDs(ctx context.Context, ids []int) ([]ServerM
 
 	// 从 GPU 服务器表查询
 	var gpuServers []ServerModel
-	gpuQuery := r.db.WithContext(ctx).Table("gpu_servers").Select("id, name, ip_address, 'gpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, gpu_count, gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, created_at, updated_at, ssh_port, ssh_username, ssh_password").Where("id IN ?", ids)
+	gpuQuery := r.db.WithContext(ctx).Table("gpu_servers").Select("id, name, ip_address, 'gpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, gpu_count, gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password").Where("id IN ?", ids)
 	if err := gpuQuery.Find(&gpuServers).Error; err != nil {
 		return nil, err
 	}
 
 	// 从 CPU 服务器表查询
 	var cpuServers []ServerModel
-	cpuQuery := r.db.WithContext(ctx).Table("cpu_servers").Select("id, name, ip_address, 'cpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, created_at, updated_at, ssh_port, ssh_username, ssh_password").Where("id IN ?", ids)
+	cpuQuery := r.db.WithContext(ctx).Table("cpu_servers").Select("id, name, ip_address, 'cpu-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password").Where("id IN ?", ids)
 	if err := cpuQuery.Find(&cpuServers).Error; err != nil {
+		return nil, err
+	}
+
+	// 从存储服务器表查询
+	var storageServers []ServerModel
+	storageQuery := r.db.WithContext(ctx).Table("storage_servers").Select("id, name, ip_address, 'storage-server' as server_type, location, status, cpu_model, cpu_cores, CAST(REPLACE(memory, 'GB', '') AS UNSIGNED) as total_memory, disk_count, 0 as gpu_count, '' as gpu_model, '' as gpu_memory, '' as gpu_driver, os as os_name, '' as os_version, kernel as kernel_version, last_update as last_check_at, ssh_port, ssh_username, ssh_password").Where("id IN ?", ids)
+	if err := storageQuery.Find(&storageServers).Error; err != nil {
 		return nil, err
 	}
 
 	// 合并服务器列表
 	servers := append(gpuServers, cpuServers...)
+	servers = append(servers, storageServers...)
 	return servers, nil
 }
 

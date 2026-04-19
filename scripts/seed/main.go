@@ -234,7 +234,50 @@ func seedGPU(c *database.Client, n int) []gpuRepo.ServerModel {
 			DiskCount:   rnd.Intn(10) + 1,                                                   // Add disk count for consistency
 		})
 	}
-	_ = c.DB().Create(&items).Error
+	rows := make([]map[string]any, 0, len(items))
+	for _, it := range items {
+		rows = append(rows, map[string]any{
+			"device_info_id": nil,
+			"name":           it.Name,
+			"ip_address":     it.IPAddress,
+			"status":         it.Status,
+			"cpu_model":      it.CPUModel,
+			"cpu_cores":      it.CPUCores,
+			"memory":         it.Memory,
+			"location":       it.Location,
+			"last_update":    it.LastUpdate,
+			"os":             it.OS,
+			"kernel":         it.Kernel,
+			"total_memory":   it.TotalMemory,
+			"disk_count":     it.DiskCount,
+			"cpu_usage":      it.CPUUsage,
+			"memory_usage":   it.MemoryUsage,
+			"disk_usage":     it.DiskUsage,
+			"load_average":   it.LoadAverage,
+			"uptime":         it.Uptime,
+			"network_info":   it.NetworkInfo,
+			"processes_count": it.ProcessesCount,
+			"temperature":    it.Temperature,
+			"power_status":   it.PowerStatus,
+			"services_status": it.ServicesStatus,
+			"description":    it.Description,
+			"ssh_username":   it.SSHUsername,
+			"ssh_password":   it.SSHPassword,
+			"ssh_port":       it.SSHPort,
+			"oob_ip":         it.OobIP,
+			"oob_username":   it.OobUsername,
+			"oob_password":   it.OobPassword,
+			"gpu_type":       it.GPUType,
+			"gpu_count":      it.GPUCount,
+			"gpu_model":      it.GPUModel,
+			"gpu_usage":      it.GPUUsage,
+			"cpu_info":       it.CPUInfo,
+		})
+	}
+
+	if err := c.DB().Table("gpu_servers").Create(&rows).Error; err != nil {
+		panic(fmt.Errorf("seed gpu_servers failed: %w", err))
+	}
 	fmt.Printf("seeded gpu_servers: %d\n", len(items))
 	for i := 0; i < len(items) && i < 5; i++ {
 		m := items[i]

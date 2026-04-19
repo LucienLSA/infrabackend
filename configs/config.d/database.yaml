@@ -1,7 +1,7 @@
 # DSN 只是示例，生产请用 AIDOC_DATABASE_DSN 覆盖。
 database:
   # 数据库连接串（DSN）
-  dsn: "root:root@tcp(127.0.0.1:3306)/aidoc?charset=utf8mb4&parseTime=True&loc=Local"
+  dsn: "root:123456@tcp(127.0.0.1:3306)/aidoc?charset=utf8mb4&parseTime=True&loc=Local"
   # 最大空闲连接数
   maxIdleConns: 10
   # 最大打开连接数
